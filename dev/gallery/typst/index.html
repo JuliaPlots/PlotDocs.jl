@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Typst · Plots</title><meta name="title" content="Typst · Plots"/><meta property="og:title" content="Typst · Plots"/><meta property="twitter:title" content="Typst · Plots"/><meta name="description" content="Documentation for Plots."/><meta property="og:description" content="Documentation for Plots."/><meta property="twitter:description" content="Documentation for Plots."/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script><link href="../../assets/favicon.ico" rel="icon" type="image/x-icon"/><link href="../../democards/bulmagridtheme.css" rel="stylesheet" type="text/css"/></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../../"><img src="../../assets/logo.png" alt="Plots logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../../">Plots</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../news/">News</a></li><li><span class="tocitem">Getting Started</span><ul><li><a class="tocitem" href="../../install/">Installation</a></li><li><a class="tocitem" href="../../upgrading/">Upgrading from 1.x</a></li><li><a class="tocitem" href="../../basics/">Basics</a></li><li><a class="tocitem" href="../../tutorial/">Tutorial</a></li><li><input class="collapse-toggle" id="menuitem-3-5" type="checkbox"/><label class="tocitem" for="menuitem-3-5"><span class="docs-label">Series Types</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../../series_types/contour/">Contour Plots</a></li><li><a class="tocitem" href="../../series_types/histogram/">Histograms</a></li></ul></li></ul></li><li><span class="tocitem">Manual</span><ul><li><a class="tocitem" href="../../input_data/">Input Data</a></li><li><a class="tocitem" href="../../output/">Output</a></li><li><a class="tocitem" href="../../attributes/">Attributes</a></li><li><a class="tocitem" href="../../generated/attributes_series/">Series Attributes</a></li><li><a class="tocitem" href="../../generated/attributes_plot/">Plot Attributes</a></li><li><a class="tocitem" href="../../generated/attributes_subplot/">Subplot Attributes</a></li><li><a class="tocitem" href="../../generated/attributes_axis/">Axis Attributes</a></li><li><a class="tocitem" href="../../layouts/">Layouts</a></li><li><input class="collapse-toggle" id="menuitem-4-9" type="checkbox"/><label class="tocitem" for="menuitem-4-9"><span class="docs-label">Recipes</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../../recipes/">Overview</a></li><li><input class="collapse-toggle" id="menuitem-4-9-2" type="checkbox"/><label class="tocitem" for="menuitem-4-9-2"><span class="docs-label">RecipesBase</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../../RecipesBase/">Home</a></li><li><a class="tocitem" href="../../RecipesBase/syntax/">Recipes Syntax</a></li><li><a class="tocitem" href="../../RecipesBase/types/">Recipes Types</a></li><li><a class="tocitem" href="../../RecipesBase/internals/">Internals</a></li><li><a class="tocitem" href="../../RecipesBase/api/">Public API</a></li></ul></li><li><input class="collapse-toggle" id="menuitem-4-9-3" type="checkbox"/><label class="tocitem" for="menuitem-4-9-3"><span class="docs-label">RecipesPipeline</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../../RecipesPipeline/">Home</a></li><li><a class="tocitem" href="../../RecipesPipeline/api/">Public API</a></li></ul></li></ul></li><li><a class="tocitem" href="../../colors/">Colors</a></li><li><a class="tocitem" href="../../generated/colorschemes/">ColorSchemes</a></li><li><a class="tocitem" href="../../animations/">Animations</a></li><li><a class="tocitem" href="../../generated/plotthemes/">Themes</a></li><li><a class="tocitem" href="../../backends/">Backends</a></li><li><a class="tocitem" href="../../generated/supported/">Supported Attributes</a></li></ul></li><li><a class="tocitem" href="../../learning/">Learning</a></li><li><a class="tocitem" href="../../contributing/">Contributing</a></li><li><span class="tocitem">Ecosystem</span><ul><li><a class="tocitem" href="../../generated/statsplots/">StatsPlots</a></li><li><input class="collapse-toggle" id="menuitem-7-2" type="checkbox"/><label class="tocitem" for="menuitem-7-2"><span class="docs-label">GraphRecipes</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../../GraphRecipes/introduction/">Introduction</a></li><li><a class="tocitem" href="../../GraphRecipes/examples/">Examples</a></li><li><a class="tocitem" href="../../GraphRecipes/gallery/">Gallery</a></li><li><a class="tocitem" href="../../generated/graph_attributes/">Attributes</a></li></ul></li><li><input class="collapse-toggle" id="menuitem-7-3" type="checkbox"/><label class="tocitem" for="menuitem-7-3"><span class="docs-label">UnitfulExt</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../../UnitfulExt/unitfulext/">Introduction</a></li><li><input class="collapse-toggle" id="menuitem-7-3-2" type="checkbox"/><label class="tocitem" for="menuitem-7-3-2"><span class="docs-label">Examples</span><i class="docs-chevron"></i></label><ul class="collapsed"><li><a class="tocitem" href="../../generated/unitfulext_examples/">Simple</a></li><li><a class="tocitem" href="../../generated/unitfulext_plots/">Plots</a></li></ul></li></ul></li><li><a class="tocitem" href="../../ecosystem/">Overview</a></li></ul></li><li><span class="tocitem">Advanced Topics</span><ul><li><a class="tocitem" href="../../plot_objects/">Plot objects</a></li><li><a class="tocitem" href="../../pipeline/">Plotting pipeline</a></li></ul></li><li><span class="tocitem">Gallery</span><ul><li><a class="tocitem" href="../gr/">GR</a></li><li><a class="tocitem" href="../pythonplot/">PythonPlot</a></li><li><a class="tocitem" href="../plotlyjs/">PlotlyJS</a></li><li><a class="tocitem" href="../pgfplotsx/">PGFPlotsX</a></li><li><a class="tocitem" href="../unicodeplots/">UnicodePlots</a></li><li><a class="tocitem" href="../gaston/">Gaston</a></li><li class="is-active"><a class="tocitem" href>Typst</a></li></ul></li><li><a class="tocitem" href="../../user_gallery/">User Gallery</a></li><li><a class="tocitem" href="../../api/">API</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Gallery</a></li><li class="is-active"><a href>Typst</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Typst</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/JuliaPlots/Plots.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/JuliaPlots/Plots.jl/blob/v2/docs/gallery/typst/index.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Typst"><a class="docs-heading-anchor" href="#Typst">Typst</a><a id="Typst-1"></a><a class="docs-heading-anchor-permalink" href="#Typst" title="Permalink"></a></h1><p>To switch to the <code>Typst</code> backend, you can use:</p><pre><code class="language-julia hljs">import Typst_jll
+using Plots
+typst()</code></pre><p>The demos are generated from <code>Plots._examples</code>. Empty demos are features that this backend does not support.</p><p><a href="generated/typst/#typst_attributes">Supported attributes</a></p><div class="columns is-multiline bulma-grid-card-section"><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Lines
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref001/#typst_ref001"><img src="covers/typst-ref001.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Functions, adding data, and animations
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref002/#typst_ref002"><img src="covers/typst-ref002.gif" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Parametric plots
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref003/#typst_ref003"><img src="covers/typst-ref003.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Colors
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref004/#typst_ref004"><img src="covers/typst-ref004.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Global
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref005/#typst_ref005"><img src="covers/typst-ref005.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Images
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref006/#typst_ref006"><img src="covers/typst-ref006.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Arguments
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref007/#typst_ref007"><img src="covers/typst-ref007.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Build plot in pieces
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref008/#typst_ref008"><img src="covers/typst-ref008.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Histogram2D
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref010/#typst_ref010"><img src="covers/typst-ref010.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Line types
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref011/#typst_ref011"><img src="covers/typst-ref011.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Line styles
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref012/#typst_ref012"><img src="covers/typst-ref012.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Marker types
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref013/#typst_ref013"><img src="covers/typst-ref013.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Bar
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref014/#typst_ref014"><img src="covers/typst-ref014.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Histogram
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref015/#typst_ref015"><img src="covers/typst-ref015.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Subplots
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref016/#typst_ref016"><img src="covers/typst-ref016.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Adding to subplots
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref017/#typst_ref017"><img src="covers/typst-ref017.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Open/High/Low/Close
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref019/#typst_ref019"><img src="covers/typst-ref019.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Annotations
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref020/#typst_ref020"><img src="covers/typst-ref020.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Custom Markers
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref021/#typst_ref021"><img src="covers/typst-ref021.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Contours
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref022/#typst_ref022"><img src="covers/typst-ref022.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Pie
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref023/#typst_ref023"><img src="covers/typst-ref023.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Groups and Subplots
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref026/#typst_ref026"><img src="covers/typst-ref026.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Heatmap, categorical axes, and aspect_ratio
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref028/#typst_ref028"><img src="covers/typst-ref028.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Layouts, margins, label rotation, title location
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref029/#typst_ref029"><img src="covers/typst-ref029.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Animation with subplots
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref031/#typst_ref031"><img src="covers/typst-ref031.gif" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Spy
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref032/#typst_ref032"><img src="covers/typst-ref032.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Magic grid argument
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref033/#typst_ref033"><img src="covers/typst-ref033.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Framestyle
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref034/#typst_ref034"><img src="covers/typst-ref034.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Lines and markers with varying colors
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref035/#typst_ref035"><img src="covers/typst-ref035.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Portfolio Composition maps
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref036/#typst_ref036"><img src="covers/typst-ref036.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Ribbons
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref037/#typst_ref037"><img src="covers/typst-ref037.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Histogram2D (complex values)
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref038/#typst_ref038"><img src="covers/typst-ref038.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Unconnected lines using `missing` or `NaN`
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref039/#typst_ref039"><img src="covers/typst-ref039.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Lens
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref040/#typst_ref040"><img src="covers/typst-ref040.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Array Types
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref041/#typst_ref041"><img src="covers/typst-ref041.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Setting defaults and font arguments
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref042/#typst_ref042"><img src="covers/typst-ref042.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Heatmap with DateTime axis
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref043/#typst_ref043"><img src="covers/typst-ref043.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Linked axes
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref044/#typst_ref044"><img src="covers/typst-ref044.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Tuples and `Point`s as data
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref046/#typst_ref046"><img src="covers/typst-ref046.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Vectors of markershapes and segments
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref048/#typst_ref048"><img src="covers/typst-ref048.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Images with custom axes
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref051/#typst_ref051"><img src="covers/typst-ref051.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Step Types
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref053/#typst_ref053"><img src="covers/typst-ref053.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Guide positions and alignment
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref054/#typst_ref054"><img src="covers/typst-ref054.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Bar plot customizations
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref056/#typst_ref056"><img src="covers/typst-ref056.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Vertical and horizontal spans
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref057/#typst_ref057"><img src="covers/typst-ref057.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Stacked area chart
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref058/#typst_ref058"><img src="covers/typst-ref058.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Annotations at discrete locations
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref059/#typst_ref059"><img src="covers/typst-ref059.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Bézier curve
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref061/#typst_ref061"><img src="covers/typst-ref061.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Filled area - hatched patterns
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref062/#typst_ref062"><img src="covers/typst-ref062.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Shared axes (twin)
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref063/#typst_ref063"><img src="covers/typst-ref063.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Legend positions
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref064/#typst_ref064"><img src="covers/typst-ref064.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Outer legend positions
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref065/#typst_ref065"><img src="covers/typst-ref065.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Specifying edges and missing values for barplots
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref066/#typst_ref066"><img src="covers/typst-ref066.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Heatmap colorbar ticks
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref067/#typst_ref067"><img src="covers/typst-ref067.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Colorbar styling
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref068/#typst_ref068"><img src="covers/typst-ref068.png" alt="card image"/></a></p>        </div>
+    </div>
+</div><div class="column is-half">
+    <div class="card bulma-grid-card">
+        <div class="card-content">
+            <h3 class="is-size-5 bulma-grid-card-text">
+                Legend columns
+            </h3>
+            <p class="is-size-6 bulma-grid-card-description">
+                
+            </p>
+        </div>
+        <div class="card-image bulma-grid-card-cover"><p><a href="generated/typst-ref069/#typst_ref069"><img src="covers/typst-ref069.png" alt="card image"/></a></p>        </div>
+    </div>
+</div></div></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../gaston/">« Gaston</a><a class="docs-footer-nextpage" href="../../user_gallery/">User Gallery »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 2 January 2027 14:29">Saturday 2 January 2027</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

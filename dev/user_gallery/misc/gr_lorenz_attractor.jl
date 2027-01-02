@@ -36,11 +36,11 @@ plt = plot3d(
 )
 
 # build an animated gif by pushing new points to the plot, saving every 10th frame
-# equivalently, you can use `@gif` to replace `@animate` and thus no need to explicitly call `gif(anim)`.
+# equivalently, you can use `Plots.@gif` to replace `@animate` and thus no need to explicitly call `animate(anim)`.
 anim = @animate for i in 1:1_500
     step!(attractor)
     push!(plt, attractor.x, attractor.y, attractor.z)
 end every 10
-gif(anim)
+animate(anim)
 
 # This file was generated using Literate.jl, https://github.com/fredrikekre/Literate.jl

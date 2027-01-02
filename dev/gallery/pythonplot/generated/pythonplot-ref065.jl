@@ -17,8 +17,7 @@ leg_plots(; kw...) = begin
                             end, kw...)
                 end), legs)
     end
-(w, h) = PlotsBase._plot_defaults[:size]
-with(scalefonts = 0.5, size = (2w, 2h)) do
+with(scalefonts = 0.5, size = (1200, 800)) do
     plot(leg_plots()..., leg_plots(legend_column = -1)...; layout = (6, 3))
 end
 current()  #hide
